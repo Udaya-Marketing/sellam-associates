@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { featuredGalleryNumbers, galleryImages } from "./galleryImages";
 
 export default function Home() {
   useEffect(() => {
@@ -102,16 +103,18 @@ export default function Home() {
         </section>
 
         <section className="gallery section" id="gallery">
-          <div className="section-heading reveal">
+          <div className="gallery-preview-heading reveal">
             <div><p className="section-kicker">Inside Sellam Associates</p><h2>A team committed to trust.</h2></div>
-            <p>Our people, office and regular advisor training sessions in Namakkal.</p>
+            <p>Our people, office and advisor training sessions in Namakkal.</p>
+            <a className="button button-primary gallery-view-more" href="/gallery">View more <span>→</span></a>
           </div>
-          <div className="gallery-grid">
-            <img className="gallery-large reveal" src="/assets/photo-4.png" alt="Sellam Associates team meeting" />
-            <img className="reveal" src="/assets/photo-5.png" alt="Advisor team gathering" />
-            <img className="reveal" src="/assets/photo-10.png" alt="Professional training session" />
-            <img className="reveal" src="/assets/photo-8.png" alt="Team discussion" />
-            <img className="reveal" src="/assets/photo-9.png" alt="Advisor meeting" />
+          <div className="gallery-preview-grid">
+            {galleryImages.filter(({ number }) => featuredGalleryNumbers.includes(number)).map(({ number, alt }, index) => (
+              <figure className={`gallery-preview-card gallery-preview-card-${index + 1} reveal`} key={number}>
+                <img src={`/assets/whatsapp-${number}.jpeg`} alt={alt} />
+                <figcaption>{alt}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 

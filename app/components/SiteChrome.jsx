@@ -8,7 +8,7 @@ const navigation = [
   ["Tata AIA", "/tata-aia"],
   ["Our Services", "/services"],
   ["Careers", "/careers"],
-  ["Gallery", "/#gallery"],
+  ["Gallery", "/gallery"],
   ["Contact Us", "/#contact"]
 ];
 
